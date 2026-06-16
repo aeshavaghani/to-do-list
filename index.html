@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern, professional Todo List application with dark mode and drag-and-drop functionality">
+    <meta name="theme-color" content="#6366f1">
+    <title>TaskFlow - Modern Todo List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <span class="logo-text">TaskFlow</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-nav="all" aria-label="Show all tasks">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">All Tasks</span>
+            </button>
+            <button class="nav-item" data-nav="active" aria-label="Show active tasks">
+                <span class="nav-icon">⭕</span>
+                <span class="nav-label">Active</span>
+            </button>
+            <button class="nav-item" data-nav="completed" aria-label="Show completed tasks">
+                <span class="nav-icon">✅</span>
+                <span class="nav-label">Completed</span>
+            </button>
+            <button class="nav-item" data-nav="today" aria-label="Show today's tasks">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Today</span>
+            </button>
+            <button class="nav-item" data-nav="important" aria-label="Show important tasks">
+                <span class="nav-icon">⭐</span>
+                <span class="nav-label">Important</span>
+            </button>
+            <button class="nav-item" data-nav="trash" aria-label="Show trash">
+                <span class="nav-icon">🗑️</span>
+                <span class="nav-label">Trash</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer"></div>
+
+        <div class="sidebar-illustration">
+            <div class="illustration-icon">🏔️</div>
+            <h3>Stay productive!</h3>
+            <p>Complete your tasks and achieve more every day.</p>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Header -->
+        <header class="header">
+            <div class="header-left">
+                <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="greeting">
+                    <h1 class="greeting-text" id="greetingText">Good morning! 👋</h1>
+                    <p class="greeting-subtitle">Let's make today productive</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="search-container">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Search tasks..."
+                        aria-label="Search tasks"
+                    >
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <div class="content-wrapper">
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Tasks</span>
+                            <span class="stat-value" id="totalTasks">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Completed</span>
+                            <span class="stat-value" id="completedTasks">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Pending</span>
+                            <span class="stat-value" id="activeTasks">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" id="progressIcon">📊</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Progress</span>
+                            <span class="stat-value" id="progressPercent">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Task Section -->
+            <section class="add-task-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="taskInput" 
+                        class="task-input" 
+                        placeholder="What's on your mind?"
+                        aria-label="Add a new task"
+                    >
+                    <textarea 
+                        id="summaryInput" 
+                        class="summary-input" 
+                        placeholder="Add summary/notes (optional)..."
+                        rows="2"
+                        aria-label="Add task summary or notes"
+                    ></textarea>
+                    <div class="input-controls">
+                        <input 
+                            type="date" 
+                            id="dueDateInput" 
+                            class="due-date-input" 
+                            aria-label="Set task due date"
+                        >
+                        <select id="prioritySelect" class="priority-select" aria-label="Select task priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                        <button id="addTaskBtn" class="btn btn-primary" aria-label="Add task">
+                            Add Task
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all" aria-label="Show all tasks">
+                        All
+                    </button>
+                    <button class="filter-btn" data-filter="active" aria-label="Show active tasks">
+                        Active
+                    </button>
+                    <button class="filter-btn" data-filter="completed" aria-label="Show completed tasks">
+                        Completed
+                    </button>
+                </div>
+                <button id="clearCompletedBtn" class="btn btn-danger btn-small" aria-label="Clear completed tasks">
+                    🗑️ Clear Completed
+                </button>
+            </section>
+
+            <!-- Task List Section -->
+            <section class="tasks-section">
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-state-icon">📭</div>
+                    <h3 class="empty-state-title">No tasks yet</h3>
+                    <p class="empty-state-text">Create your first task to get started!</p>
+                </div>
+
+                <!-- Task List -->
+                <ul class="task-list" id="taskList" role="list">
+                    <!-- Tasks will be dynamically added here -->
+                </ul>
+
+                <!-- Drag Hint -->
+                <div class="drag-hint" id="dragHint">
+                    ⋮⋮ Drag and drop to reorder tasks
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Bottom Mobile Navigation -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="bottom-nav-item active" data-nav="all" aria-label="All tasks">
+            <span class="nav-icon">📋</span>
+            <span class="nav-label">All Tasks</span>
+        </button>
+        <button class="bottom-nav-item" data-nav="today" aria-label="Today's tasks">
+            <span class="nav-icon">📅</span>
+            <span class="nav-label">Today</span>
+        </button>
+        <button class="bottom-nav-item" data-nav="important" aria-label="Important tasks">
+            <span class="nav-icon">⭐</span>
+            <span class="nav-label">Important</span>
+        </button>
+        <button class="bottom-nav-item" data-nav="trash" aria-label="Trash">
+            <span class="nav-icon">🗑️</span>
+            <span class="nav-label">Trash</span>
+        </button>
+    </nav>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Confetti Container -->
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
