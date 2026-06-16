@@ -24,16 +24,6 @@ A premium, fully responsive Todo List web application built with vanilla HTML, C
 - 📭 **Empty State** - Beautiful illustration when no tasks exist
 - ✨ **Smooth Animations** - Professional micro-interactions throughout
 
-### Technical Features
-- 📱 **Mobile-First Responsive Design** - Perfect on all devices (320px to 3840px)
-- 💾 **localStorage Persistence** - Automatic saving of all tasks and preferences
-- ⌨️ **Keyboard Support** - Enter to add tasks, Ctrl+K to search, Ctrl+Shift+D for theme
-- ♿ **Accessibility** - ARIA labels, semantic HTML, keyboard navigation, focus states
-- 🎯 **CSS Variables** - Easy theme management and customization
-- 📊 **Fluid Typography** - Responsive text scaling using CSS clamp()
-- 🏗️ **Semantic HTML** - Well-structured, accessible markup
-- 💬 **Well-Commented Code** - Clear code organization and documentation
-
 ## 📱 Responsive Design
 
 Optimized for all screen sizes:
@@ -53,27 +43,6 @@ Features:
 - No horizontal scrolling
 - Adaptive layouts for all orientations
 - Touch-friendly interface elements
-
-## 🚀 Getting Started
-
-### Installation
-1. Download the three files: `index.html`, `style.css`, and `app.js`
-2. Place them in the same directory
-3. Open `index.html` in any modern web browser
-
-### Usage
-
-#### Adding Tasks
-1. Type your task in the input field
-2. Select a priority level (optional)
-3. Choose a due date (optional)
-4. Press Enter or click "Add Task"
-
-#### Managing Tasks
-- **Complete**: Click the checkbox next to a task
-- **Edit**: Click the ✏️ button to modify the task text
-- **Delete**: Click the 🗑️ button to remove a task
-- **Reorder**: Drag and drop tasks to reorganize
 
 #### Filtering & Searching
 - Use the filter buttons to show All, Active, or Completed tasks
@@ -130,66 +99,7 @@ All data is automatically saved to the browser's localStorage:
 - **Ctrl/Cmd + Shift + D** - Toggle dark mode
 - **Tab** - Navigate between interactive elements
 - **Shift + Tab** - Navigate backwards
-
-## ♿ Accessibility
-
-- ✅ Semantic HTML5 elements
-- ✅ ARIA labels and roles for screen readers
-- ✅ Keyboard navigation support
-- ✅ Color contrast meets WCAG AA standards
-- ✅ Focus visible outlines for keyboard users
-- ✅ Live region announcements for updates
-- ✅ Proper heading hierarchy
-- ✅ Form labels associated with inputs
-
-## 🧪 Testing Checklist
-
-### Functionality
-- [ ] Add tasks with title, priority, and due date
-- [ ] Edit task content
-- [ ] Delete tasks with confirmation
-- [ ] Mark tasks as completed/incomplete
-- [ ] Toggle completed state visually
-- [ ] Drag and drop to reorder tasks
-- [ ] Search filters tasks in real-time
-- [ ] Filter by status (All/Active/Completed)
-- [ ] Clear all completed tasks
-- [ ] Stats update correctly
-- [ ] Progress bar reflects completion
-
-### UI/UX
-- [ ] Theme toggle works smoothly
-- [ ] Theme persists after refresh
-- [ ] Toast notifications appear and dismiss
-- [ ] Empty state shows when no tasks
-- [ ] Animations are smooth
-- [ ] Hover states work on all interactive elements
-- [ ] Focus states visible for keyboard users
-
-### Responsive Design
-- [ ] 320px - Small phones
-- [ ] 375px - Standard phones
-- [ ] 425px - Large phones
-- [ ] 768px - Tablets
-- [ ] 1024px - Large tablets
-- [ ] 1440px - Desktop
-- [ ] 1920px - Full HD
-- [ ] 3840px - 4K
-
-### Performance
-- [ ] No layout shifts (CLS)
-- [ ] Smooth animations (60 FPS)
-- [ ] Fast task operations
-- [ ] Instant search filtering
-- [ ] No memory leaks with confetti
-
-### Browser Compatibility
-- [ ] Chrome/Chromium
-- [ ] Firefox
-- [ ] Safari
-- [ ] Edge
-- [ ] Mobile browsers (iOS Safari, Chrome Mobile)
-
+- 
 ## 📝 Browser Support
 
 - Modern browsers (ES6 support required)
@@ -201,56 +111,11 @@ All data is automatically saved to the browser's localStorage:
 
 ## 🎯 Advanced Features
 
-### Confetti Animation
-- Triggers automatically when all tasks are completed
-- 100 colorful particles with realistic physics
-- Self-cleaning without memory leaks
-- Respects `prefers-reduced-motion` preference
+# Confetti Animation
 
-### Drag & Drop
-- HTML5 Drag and Drop API
-- Visual feedback during drag
-- Smooth drop zones
-- Touch support for mobile devices
+# Drag & Drop
 
-### Toast Notifications
-- Auto-dismiss after 3 seconds
-- Manual close button
-- Different types: success, error, warning, info
-- Non-blocking and accessible
-
-### Theme System
-- CSS variables for easy customization
-- Smooth transitions between themes
-- Respects system theme preference
-- localStorage persistence
-
-## 🔧 Customization
-
-### Changing Colors
-Edit the CSS variables in `style.css`:
-```css
-:root {
-    --primary: #6366f1;
-    --success: #10b981;
-    --danger: #ef4444;
-    /* ... more colors ... */
-}
-```
-
-### Adjusting Spacing
-Modify the spacing scale variables:
-```css
---spacing-md: 1rem;
---spacing-lg: 1.5rem;
-/* ... etc ... */
-```
-
-### Font Customization
-Update the font-family variable:
-```css
---font-family: 'Your Font', sans-serif;
-```
+# Toast Notifications
 
 ## 🚫 Known Limitations
 
@@ -262,19 +127,6 @@ Update the font-family variable:
 - Drag & drop has limited touch support on some older devices
 - Confetti animation may impact performance on very slow devices
 
-## 💡 Potential Enhancements
-
-- Backend synchronization
-- Task categories/tags
-- Recurring tasks
-- Subtasks support
-- Export/import functionality
-- Task templates
-- Advanced filtering
-- Task history
-- Collaboration features
-- PWA offline support
-- Analytics dashboard
 
 ## 📄 License
 
@@ -292,3 +144,4 @@ Built with modern web standards and best practices:
 ---
 
 **TaskFlow** - Stay productive, stay organized. ✓
+~AESHA V
